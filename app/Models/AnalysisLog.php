@@ -13,6 +13,6 @@ class AnalysisLog extends Model
 
     public function shortId(): string
     {
-        return $this->user_hash ? UserHasher::short($this->user_hash) : 'dihapus';
+        return $this->user_hash ? UserHasher::short($this->user_hash) : 'deleted';
     }
 }

@@ -1,8 +1,8 @@
 /* Dashboard: slider ambang yang hidup + menu sidebar aktif sesuai bagian yang terlihat. */
 (function () {
-  const fmt = (v) => Number(v).toFixed(2).replace('.', ',');
-  const sedang = document.getElementById('threshold_sedang');
-  const tinggi = document.getElementById('threshold_tinggi');
+  const fmt = (v) => Number(v).toFixed(2);
+  const sedang = document.getElementById('threshold_medium');
+  const tinggi = document.getElementById('threshold_high');
   const weight = document.getElementById('model_weight');
   const warn = document.getElementById('slider-warning');
   const save = document.getElementById('save-config');

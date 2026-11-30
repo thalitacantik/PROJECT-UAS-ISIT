@@ -2,13 +2,13 @@
 
 Proyek UTS Inovasi Sistem Informasi dan Teknologi, Kelompok 11, Program Studi Sistem Informasi, Universitas Airlangga.
 
-SEWA memberi pendapat kedua untuk pesan WhatsApp yang mencurigakan: tingkat risiko (RENDAH, SEDANG, TINGGI), alasan penilaian, dan saran tindakan. Repo ini berisi aplikasi Laravel yang bisa dijalankan di laptop (localhost):
+SEWA memberi pendapat kedua untuk pesan WhatsApp yang mencurigakan: tingkat risiko (LOW, MEDIUM, HIGH), alasan penilaian, dan saran tindakan. Tampilan website dan balasan bot memakai bahasa Inggris. Repo ini berisi aplikasi Laravel yang bisa dijalankan di laptop (localhost):
 
 | Alamat | Isi |
 | --- | --- |
 | `/` | Landing page + simulasi penilaian di browser |
-| `/privasi` | Penjelasan privasi dan hak data |
-| `/chat` | Simulator chat WhatsApp: persetujuan, analisis, tangkapan layar, berkas .apk, HAPUS, BANTUAN, batas laju |
+| `/privacy` | Penjelasan privasi dan hak data (`/privasi` dialihkan ke sini) |
+| `/chat` | Simulator chat WhatsApp: persetujuan, analisis, tangkapan layar, berkas .apk, DELETE, HELP, batas laju |
 | `/admin` | Dashboard pengelola (login contoh: `admin@sewa.test` / `sewa12345`) |
 
 ## Menjalankan di laptop
@@ -39,7 +39,7 @@ Perintah lain yang berguna:
 | --- | --- |
 | `php artisan test` | Menjalankan 12 tes otomatis |
 | `php artisan migrate` | Menerapkan tabel baru setelah `git pull` |
-| `php artisan migrate:fresh --seed` | Mengulang database dan data contoh dari nol |
+| `php artisan migrate:fresh --seed` | Mengulang database dan data contoh dari nol (wajib sekali setelah pindah ke versi bahasa Inggris, karena nama tingkat dan indikator berubah) |
 
 ## Cara kerja penilaian
 
@@ -49,7 +49,7 @@ Sesuai laporan bagian 2.4:
 - **P** = probabilitas model machine learning.
 - **S = 0,8P + 0,2A** bila model dipakai (bawaan), atau **S = A** bila model dimatikan. Secara bawaan skor akhir tidak pernah di bawah A (`SEWA_RULE_FLOOR=true`), supaya pola Tabel 2 tetap terdeteksi; set `false` untuk rumus murni.
 - Indikator kritis (OTP, APK) menaikkan skor minimal ke **0,50**.
-- **RENDAH** < 0,35 ≤ **SEDANG** < 0,70 ≤ **TINGGI**. Ambang dan bobot bisa diubah dari dashboard tanpa menyentuh kode.
+- **LOW** < 0,35 ≤ **MEDIUM** < 0,70 ≤ **HIGH**. Ambang dan bobot bisa diubah dari dashboard tanpa menyentuh kode.
 
 Privasi: isi pesan tidak pernah disimpan. Nomor pengguna diganti ID tersamar (HMAC-SHA256), dan nomor, email, rekening di isi pesan diganti token sebelum dianalisis. Database hanya berisi metadata anonim (waktu, tingkat, indikator, versi model).
 
@@ -75,7 +75,7 @@ Opsional: `uvicorn ml.service:app --port 8001` lalu isi `SEWA_MODEL_URL=http://1
 | `app/Services/MessageMasker.php` | Penyamaran data pribadi |
 | `app/Services/UserHasher.php` | ID tersamar pengguna (HMAC) |
 | `app/Services/ModelScorer.php` | Titik sambung model ML |
-| `app/Services/ConversationService.php` | Alur chat (persetujuan, HAPUS, BANTUAN, .apk, batas laju) |
+| `app/Services/ConversationService.php` | Alur chat (persetujuan, DELETE/HAPUS, HELP/BANTUAN, .apk, batas laju) |
 | `app/Http/Controllers/` | Controller halaman, simulator, webhook WhatsApp, dashboard |
 | `resources/views/` | Tampilan Blade |
 | `public/css/sewa.css`, `public/js/` | Gaya dan skrip (simulasi, chat, dashboard) |

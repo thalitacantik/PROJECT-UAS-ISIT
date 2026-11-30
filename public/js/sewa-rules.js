@@ -29,9 +29,9 @@
     if (indicators.some((k) => cfg.rules[k].critical)) s = Math.max(s, cfg.floor);
     s = Math.round(s * 10000) / 10000;
 
-    const level = s >= cfg.thresholds.tinggi ? 'TINGGI' : s >= cfg.thresholds.sedang ? 'SEDANG' : 'RENDAH';
+    const level = s >= cfg.thresholds.high ? 'HIGH' : s >= cfg.thresholds.medium ? 'MEDIUM' : 'LOW';
     let advice = cfg.advice[level];
-    if (level !== 'RENDAH') {
+    if (level !== 'LOW') {
       indicators.forEach((k) => { if (cfg.rules[k].tip) advice += ' ' + cfg.rules[k].tip; });
     }
     return { score: s, level, indicators, reasons: indicators.map((k) => cfg.rules[k].reason), advice };

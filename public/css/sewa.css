@@ -63,9 +63,9 @@ p{margin:0 0 1rem}
 
 /* Badge tingkat risiko */
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.02em}
-.badge.low,.badge.RENDAH{background:var(--low-bg);color:var(--low)}
-.badge.mid,.badge.SEDANG{background:var(--mid-bg);color:var(--mid)}
-.badge.high,.badge.TINGGI{background:var(--high-bg);color:var(--high)}
+.badge.low,.badge.LOW{background:var(--low-bg);color:var(--low)}
+.badge.mid,.badge.MEDIUM{background:var(--mid-bg);color:var(--mid)}
+.badge.high,.badge.HIGH{background:var(--high-bg);color:var(--high)}
 .badge.neutral{background:var(--accent-soft);color:var(--accent)}
 
 /* Simulasi */

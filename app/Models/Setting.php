@@ -20,8 +20,8 @@ class Setting extends Model
     public static function defaults(): array
     {
         return [
-            'threshold_sedang' => (float) config('sewa.thresholds.sedang'),
-            'threshold_tinggi' => (float) config('sewa.thresholds.tinggi'),
+            'threshold_medium' => (float) config('sewa.thresholds.medium'),
+            'threshold_high' => (float) config('sewa.thresholds.high'),
             'model_weight' => (float) config('sewa.model_weight'),
             'use_model' => (bool) config('sewa.use_model'),
         ];

@@ -9,11 +9,12 @@ use Illuminate\Support\Facades\Route;
 
 // Halaman publik
 Route::get('/', [PageController::class, 'landing'])->name('landing');
-Route::get('/privasi', [PageController::class, 'privacy'])->name('privasi');
+Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
+Route::redirect('/privasi', '/privacy');
 
 // Simulator chat WhatsApp (pengganti WhatsApp asli saat dijalankan lokal)
 Route::get('/chat', [ChatController::class, 'show'])->name('chat');
-Route::post('/chat/kirim', [ChatController::class, 'send'])->name('chat.send');
+Route::post('/chat/send', [ChatController::class, 'send'])->name('chat.send');
 Route::post('/chat/reset', [ChatController::class, 'reset'])->name('chat.reset');
 
 // Webhook WhatsApp Cloud API (siap dipakai bila nanti punya akun Meta Business)
@@ -27,5 +28,5 @@ Route::post('/admin/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
-    Route::post('/konfigurasi', [DashboardController::class, 'saveConfig'])->name('admin.config');
+    Route::post('/config', [DashboardController::class, 'saveConfig'])->name('admin.config');
 });

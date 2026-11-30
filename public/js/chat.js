@@ -1,11 +1,11 @@
-/* Simulator chat: mengirim pesan ke /chat/kirim dan menampilkan balasan seperti WhatsApp. */
+/* Simulator chat: mengirim pesan ke /chat/send dan menampilkan balasan seperti WhatsApp. */
 (function () {
   const chat = document.getElementById('chat');
   const form = document.getElementById('composer');
   const input = document.getElementById('msg');
   const token = document.querySelector('meta[name=csrf-token]').content;
 
-  const now = () => new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
+  const now = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
   function esc(s) {
     const d = document.createElement('div');
@@ -23,7 +23,7 @@
   function addOut(html, forwarded) {
     const b = document.createElement('div');
     b.className = 'bubble out';
-    b.innerHTML = (forwarded ? '<span class="fwd">↪ Diteruskan</span>' : '') + html + '<span class="time">' + now() + ' ✓✓</span>';
+    b.innerHTML = (forwarded ? '<span class="fwd">↪ Forwarded</span>' : '') + html + '<span class="time">' + now() + ' ✓✓</span>';
     chat.appendChild(b);
     scroll();
   }
@@ -53,7 +53,7 @@
 
   async function send(payload) {
     try {
-      const res = await fetch('/chat/kirim', {
+      const res = await fetch('/chat/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': token },
         body: JSON.stringify(payload),
@@ -65,7 +65,7 @@
         addIn(data.replies[i]);
       }
     } catch (e) {
-      addIn({ text: '_Gagal terhubung ke server (' + e.message + '). Pastikan php artisan serve masih berjalan._' });
+      addIn({ text: '_Could not reach the server (' + e.message + '). Make sure php artisan serve is still running._' });
     }
   }
 
@@ -87,7 +87,7 @@
     send({ type: 'text', text: b.dataset.fwd });
   }));
   document.querySelector('[data-image]').addEventListener('click', () => {
-    addOut('<em>[tangkapan layar]</em>');
+    addOut('<em>[screenshot]</em>');
     send({ type: 'image' });
   });
   document.querySelectorAll('[data-file]').forEach((b) => b.addEventListener('click', () => {
@@ -96,6 +96,6 @@
   }));
   document.getElementById('reset').addEventListener('click', async () => {
     await fetch('/chat/reset', { method: 'POST', headers: { 'X-CSRF-TOKEN': token, Accept: 'application/json' } });
-    chat.innerHTML = '<span class="day">Nomor baru</span>';
+    chat.innerHTML = '<span class="day">New number</span>';
   });
 })();

@@ -38,15 +38,16 @@ class ConversationService
         // 1. Pembatasan laju per ID tersamar
         $key = 'sewa-chat:'.$hash;
         if (RateLimiter::tooManyAttempts($key, config('sewa.rate_limit.max'))) {
-            return [$this->reply('Anda mengirim banyak pesan dalam waktu singkat. Coba lagi dalam beberapa menit.')];
+            return [$this->reply('You have sent a lot of messages in a short time. Please try again in a few minutes.')];
         }
         RateLimiter::hit($key, config('sewa.rate_limit.seconds'));
 
         // 2. Perintah yang selalu tersedia
-        if ($command === 'HAPUS') {
+        // DELETE/HELP (bahasa Inggris), HAPUS/BANTUAN tetap diterima
+        if (in_array($command, ['DELETE', 'HAPUS'], true)) {
             return [$this->deleteUser($hash)];
         }
-        if ($command === 'BANTUAN') {
+        if (in_array($command, ['HELP', 'BANTUAN'], true)) {
             return [$this->help()];
         }
 
@@ -54,13 +55,13 @@ class ConversationService
 
         // 3. Belum setuju: pesan TIDAK diproses
         if (! $user?->consented_at) {
-            if ($button === self::BTN_AGREE || $command === 'YA, SAYA SETUJU') {
+            if ($button === self::BTN_AGREE || $command === 'YES, I AGREE') {
                 ChatUser::updateOrCreate(['id_hash' => $hash], ['consented_at' => now()]);
 
-                return [$this->reply('Terima kasih. Sekarang teruskan satu pesan yang ingin Anda periksa.')];
+                return [$this->reply('Thank you. Now forward one message you would like me to check.')];
             }
-            if ($button === self::BTN_DECLINE || $command === 'TIDAK SEKARANG') {
-                return [$this->reply("Baik, tidak apa-apa. Pesan Anda tidak akan diproses.\n\nJika berubah pikiran, kirim pesan apa saja dan saya akan menanyakan persetujuan lagi.")];
+            if ($button === self::BTN_DECLINE || $command === 'NOT NOW') {
+                return [$this->reply("No problem. Your messages will not be processed.\n\nIf you change your mind, send any message and I will ask for your consent again.")];
             }
 
             return $this->welcome();
@@ -68,24 +69,24 @@ class ConversationService
 
         // 4. Bukan teks
         if (($msg['type'] ?? 'text') === 'image') {
-            return [$this->reply('SEWA baru bisa membaca teks. Mohon salin isi pesan dari tangkapan layar, lalu kirim ke sini.')];
+            return [$this->reply('SEWA can only read text for now. Please copy the message text from the screenshot and send it here.')];
         }
         if (($msg['type'] ?? 'text') === 'document') {
             $name = mb_strtolower((string) ($msg['filename'] ?? ''));
             if (str_ends_with($name, '.apk')) {
-                $this->log($hash, ['score' => 1.0, 'level' => 'TINGGI', 'indicators' => ['apk'], 'model_version' => 'v0.1'], $started, $channel);
+                $this->log($hash, ['score' => 1.0, 'level' => 'HIGH', 'indicators' => ['apk'], 'model_version' => 'v0.1'], $started, $channel);
 
-                return [$this->reply("*Peringatan: berkas .apk*\nSaya tidak membuka berkas ini. Aplikasi dari luar toko resmi sering dipakai untuk mencuri data. Jangan pasang, dan hapus berkas tersebut.\n\nJika ada teks pesan yang menyertainya, salin dan kirim agar bisa saya nilai.")];
+                return [$this->reply("*Warning: .apk file*\nI did not open this file. Apps from outside the official store are often used to steal data. Do not install it, and delete the file.\n\nIf it came with a text message, copy and send that text so I can check it.")];
             }
 
-            return [$this->reply('SEWA tidak membuka berkas. Jika ada teks pesan yang menyertainya, salin dan kirim ke sini.')];
+            return [$this->reply('SEWA does not open files. If it came with a text message, copy and send that text here.')];
         }
 
         if ($button === self::BTN_ANOTHER) {
-            return [$this->reply('Silakan teruskan pesan berikutnya yang ingin Anda periksa.')];
+            return [$this->reply('Go ahead and forward the next message you would like me to check.')];
         }
         if ($text === '') {
-            return [$this->reply('Pesan kosong. Teruskan atau tempel pesan yang ingin Anda periksa.')];
+            return [$this->reply('That message is empty. Forward or paste the message you would like me to check.')];
         }
 
         // 5. Analisis: samarkan -> nilai -> balas. Isi pesan tidak disimpan.
@@ -94,49 +95,49 @@ class ConversationService
         $this->log($hash, $result, $started, $channel);
 
         return [
-            $this->reply('Sedang memeriksa...'),
+            $this->reply('Checking...'),
             $this->formatResult($result),
         ];
     }
 
     public function formatResult(array $r): array
     {
-        $lines = ['*Tingkat risiko: '.$r['level'].'*'];
+        $lines = ['*Risk level: '.$r['level'].'*'];
         if ($r['reasons']) {
             $lines[] = '';
-            $lines[] = '*Yang perlu diwaspadai*';
+            $lines[] = '*What to watch out for*';
             foreach ($r['reasons'] as $reason) {
                 $lines[] = '• '.$reason;
             }
         } else {
             $lines[] = '';
-            $lines[] = 'Tidak ditemukan pola penipuan yang umum pada pesan ini.';
+            $lines[] = 'No common scam patterns were found in this message.';
         }
         $lines[] = '';
-        $lines[] = '*Saran*';
+        $lines[] = '*Advice*';
         $lines[] = $r['advice'];
         $lines[] = '';
-        $lines[] = '_Hasil berupa perkiraan otomatis dan dapat keliru. Keputusan akhir ada pada Anda._';
+        $lines[] = '_This is an automated estimate and may be wrong. The final decision is yours._';
 
-        return $this->reply(implode("\n", $lines), [['id' => self::BTN_ANOTHER, 'label' => 'Periksa pesan lain']]);
+        return $this->reply(implode("\n", $lines), [['id' => self::BTN_ANOTHER, 'label' => 'Check another message']]);
     }
 
     private function welcome(): array
     {
         return [
             $this->reply(
-                "Halo, saya *SEWA*. Teruskan pesan yang mencurigakan, nanti saya nilai risikonya.\n\n"
-                ."Sebelum mulai, mohon baca ini:\n"
-                ."• Isi pesan hanya diproses sementara dan tidak disimpan.\n"
-                ."• Nomor, email, dan rekening disamarkan.\n"
-                ."• Kirim *HAPUS* kapan saja untuk menghapus data Anda.\n"
-                .'• Hasil berupa perkiraan dan dapat keliru.',
+                "Hi, I'm *SEWA*. Forward me a suspicious message and I will assess its risk.\n\n"
+                ."Before we start, please read this:\n"
+                ."• Message content is only processed temporarily and is never stored.\n"
+                ."• Phone numbers, emails, and account numbers are masked.\n"
+                ."• Send *DELETE* at any time to erase your data.\n"
+                .'• Results are estimates and may be wrong.',
                 [],
-                ['label' => 'Baca selengkapnya', 'url' => route('privasi')]
+                ['label' => 'Read more', 'url' => route('privacy')]
             ),
-            $this->reply('Setuju memakai SEWA dengan ketentuan di atas?', [
-                ['id' => self::BTN_AGREE, 'label' => 'Ya, saya setuju'],
-                ['id' => self::BTN_DECLINE, 'label' => 'Tidak sekarang'],
+            $this->reply('Do you agree to use SEWA under these terms?', [
+                ['id' => self::BTN_AGREE, 'label' => 'Yes, I agree'],
+                ['id' => self::BTN_DECLINE, 'label' => 'Not now'],
             ]),
         ];
     }
@@ -144,13 +145,13 @@ class ConversationService
     private function help(): array
     {
         return $this->reply(
-            "*Bantuan SEWA*\n"
-            ."• Teruskan pesan teks yang mencurigakan untuk dinilai.\n"
-            ."• *HAPUS*: hapus data Anda dan ulangi persetujuan.\n"
-            ."• *BANTUAN*: tampilkan pesan ini.\n\n"
-            .'Pertanyaan tentang data pribadi? Hubungi penanggung jawab data SEWA lewat email yang tertera di halaman privasi.',
+            "*SEWA help*\n"
+            ."• Forward a suspicious text message to have it assessed.\n"
+            ."• *DELETE*: erase your data and reset your consent.\n"
+            ."• *HELP*: show this message.\n\n"
+            .'Questions about your personal data? Contact the SEWA data officer at the email on the privacy page.',
             [],
-            ['label' => 'Halaman privasi', 'url' => route('privasi')]
+            ['label' => 'Privacy page', 'url' => route('privacy')]
         );
     }
 
@@ -161,7 +162,7 @@ class ConversationService
         DeletionLog::create(['deleted_at' => now()]);
         RateLimiter::clear('sewa-chat:'.$hash);
 
-        return $this->reply('Data Anda sudah dihapus. Jika ingin memakai SEWA lagi, Anda akan diminta setuju kembali.');
+        return $this->reply('Your data has been deleted. If you want to use SEWA again, you will be asked for your consent again.');
     }
 
     private function log(string $hash, array $r, float $started, string $channel): void

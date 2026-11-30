@@ -19,8 +19,8 @@ class DemoMetadataSeeder extends Seeder
         $users = array_map(fn () => hash('sha256', (string) mt_rand()), range(1, 60));
 
         // Peluang tiap indikator muncul pada pesan berisiko (mengikuti ilustrasi Figma)
-        $freq = ['tautan' => .72, 'desakan' => .54, 'hadiah' => .41, 'transfer' => .33, 'otp' => .26,
-                 'identitas' => .18, 'kerabat' => .14, 'kerja' => .11, 'apk' => .07];
+        $freq = ['link' => .72, 'urgency' => .54, 'prize' => .41, 'transfer' => .33, 'otp' => .26,
+                 'impersonation' => .18, 'relative' => .14, 'job' => .11, 'apk' => .07];
 
         $rows = [];
         for ($d = 6; $d >= 0; $d--) {
@@ -28,20 +28,20 @@ class DemoMetadataSeeder extends Seeder
             $count = $d === 0 ? min(140, (int) (now()->hour * 6 + 20)) : mt_rand(150, 200);
             for ($i = 0; $i < $count; $i++) {
                 $r = mt_rand(1, 100);
-                $level = $r <= 18 ? 'TINGGI' : ($r <= 40 ? 'SEDANG' : 'RENDAH');
+                $level = $r <= 18 ? 'HIGH' : ($r <= 40 ? 'MEDIUM' : 'LOW');
                 $ind = [];
-                if ($level !== 'RENDAH') {
+                if ($level !== 'LOW') {
                     foreach ($freq as $k => $p) {
                         if (mt_rand(1, 100) <= $p * 100) {
                             $ind[] = $k;
                         }
                     }
                 } elseif (mt_rand(1, 100) <= 25) {
-                    $ind[] = 'tautan';
+                    $ind[] = 'link';
                 }
                 $score = match ($level) {
-                    'TINGGI' => mt_rand(70, 100) / 100,
-                    'SEDANG' => mt_rand(35, 69) / 100,
+                    'HIGH' => mt_rand(70, 100) / 100,
+                    'MEDIUM' => mt_rand(35, 69) / 100,
                     default => mt_rand(0, 34) / 100,
                 };
                 $at = $day->copy()->addSeconds(mt_rand(0, $d === 0 ? max(60, now()->secondsSinceMidnight()) : 86399));

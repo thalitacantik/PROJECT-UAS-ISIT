@@ -23,7 +23,7 @@ class AuthController extends Controller
             return redirect()->intended(route('admin.dashboard'));
         }
 
-        return back()->withErrors(['email' => 'Email atau kata sandi salah.'])->onlyInput('email');
+        return back()->withErrors(['email' => 'Incorrect email or password.'])->onlyInput('email');
     }
 
     public function logout(Request $request)
