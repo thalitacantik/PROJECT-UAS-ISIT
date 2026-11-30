@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
         // Akun pengelola contoh untuk login dashboard (ganti di produksi!)
         User::updateOrCreate(
             ['email' => 'admin@sewa.test'],
-            ['name' => 'Pengelola Model', 'password' => Hash::make('sewa12345')]
+            ['name' => 'Model Manager', 'password' => Hash::make('sewa12345')]
         );
 
         $this->call(DemoMetadataSeeder::class);

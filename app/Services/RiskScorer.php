@@ -14,7 +14,7 @@ use App\Models\Setting;
  *   S = A                          bila hanya aturan
  *   Jika indikator kritis (OTP/APK) terpenuhi, S minimal 0,50.
  *
- * Tingkat: RENDAH < ambang SEDANG <= SEDANG < ambang TINGGI <= TINGGI.
+ * Tingkat: LOW < ambang MEDIUM <= MEDIUM < ambang HIGH <= HIGH.
  */
 class RiskScorer
 {
@@ -65,12 +65,12 @@ class RiskScorer
         $level = $this->level($s, $settings);
 
         $reasons = array_map(fn ($k) => $rules[$k]['reason'], $indicators);
-        foreach ($topTerms as $term) {
-            $reasons[] = 'Memuat kata yang sering muncul pada pesan berisiko: "'.$term.'"';
+        if ($topTerms) {
+            $reasons[] = 'Contains words common in risky messages: "'.implode('", "', $topTerms).'"';
         }
 
         $advice = config("sewa.advice.$level");
-        if ($level !== 'RENDAH') {
+        if ($level !== 'LOW') {
             foreach ($indicators as $k) {
                 if (! empty($rules[$k]['tip'])) {
                     $advice .= ' '.$rules[$k]['tip'];
@@ -96,9 +96,9 @@ class RiskScorer
         $settings ??= Setting::current();
 
         return match (true) {
-            $score >= $settings['threshold_tinggi'] => 'TINGGI',
-            $score >= $settings['threshold_sedang'] => 'SEDANG',
-            default => 'RENDAH',
+            $score >= $settings['threshold_high'] => 'HIGH',
+            $score >= $settings['threshold_medium'] => 'MEDIUM',
+            default => 'LOW',
         };
     }
 

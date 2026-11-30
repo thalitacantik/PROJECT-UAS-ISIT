@@ -10,7 +10,7 @@ class PageController extends Controller
     {
         $s = Setting::current();
 
-        $thresholds = ['sedang' => $s['threshold_sedang'], 'tinggi' => $s['threshold_tinggi']];
+        $thresholds = ['medium' => $s['threshold_medium'], 'high' => $s['threshold_high']];
 
         return view('landing', [
             'waUrl' => self::waUrl(),
@@ -27,7 +27,7 @@ class PageController extends Controller
 
     public function privacy()
     {
-        return view('privasi', ['waUrl' => self::waUrl()]);
+        return view('privacy', ['waUrl' => self::waUrl()]);
     }
 
     /** Link WhatsApp asli bila nomor sudah diisi di .env, jika belum ke simulator. */

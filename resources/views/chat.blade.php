@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Simulator chat')
+@section('title', 'Chat simulator')
 
 @push('head')
 <style>
@@ -20,35 +20,35 @@
 <nav class="nav">
     <div class="container">
         <a href="{{ route('landing') }}" class="logo">SEWA</a>
-        <span class="muted small">Simulator WhatsApp (lokal)</span>
+        <span class="muted small">WhatsApp simulator (local)</span>
     </div>
 </nav>
 
 <div class="sim-wrap">
     <div class="phone">
-        <div class="phone-head"><div class="avatar">S</div><div><strong>SEWA</strong><span>akun bisnis</span></div></div>
-        <div class="chat-body" id="chat" aria-live="polite"><span class="day">Hari ini</span></div>
+        <div class="phone-head"><div class="avatar">S</div><div><strong>SEWA</strong><span>business account</span></div></div>
+        <div class="chat-body" id="chat" aria-live="polite"><span class="day">Today</span></div>
         <form class="composer" id="composer" autocomplete="off">
-            <input type="text" id="msg" placeholder="Ketik pesan" maxlength="4000" aria-label="Ketik pesan">
-            <button class="btn btn-primary" type="submit">Kirim</button>
+            <input type="text" id="msg" placeholder="Type a message" maxlength="4000" aria-label="Type a message">
+            <button class="btn btn-primary" type="submit">Send</button>
         </form>
     </div>
 
     <div>
-        <h2>Coba alur SEWA</h2>
-        <p class="muted">Halaman ini meniru chat WhatsApp dengan nomor bisnis SEWA. Pesan diproses oleh server Laravel memakai alur yang sama dengan webhook WhatsApp: persetujuan, penyamaran, penilaian, lalu balasan. Isi pesan tidak disimpan, hanya metadata anonim yang tampil di dashboard.</p>
+        <h2>Try the SEWA flow</h2>
+        <p class="muted">This page imitates a WhatsApp chat with the SEWA business number. Messages are processed by the Laravel server using the same flow as the WhatsApp webhook: consent, masking, assessment, then a reply. Message content is never stored; only anonymous metadata appears in the dashboard.</p>
         <div class="tools">
-            <button class="btn btn-ghost" data-send="Halo">Sapa SEWA ("Halo")</button>
-            <button class="btn btn-ghost" data-fwd="Selamat! Nomor Anda menang undian Rp50.000.000. Klik bit.ly/xxxx dan kirim kode OTP hari ini juga agar tidak hangus.">Teruskan contoh pesan undian + OTP</button>
-            <button class="btn btn-ghost" data-fwd="Halo, ini Andi nomor baru. Bisa transfer Rp2 juta dulu? Nanti aku ganti.">Teruskan contoh pesan kerabat</button>
-            <button class="btn btn-ghost" data-fwd="Dibuka lowongan kerja online paruh waktu, gaji harian Rp300rb, cukup like dan subscribe. Hubungi 081234567890.">Teruskan contoh lowongan kerja</button>
-            <button class="btn btn-ghost" data-image>Kirim tangkapan layar</button>
-            <button class="btn btn-ghost" data-file="resi_paket_anda.apk">Kirim berkas resi_paket_anda.apk</button>
-            <button class="btn btn-ghost" data-send="BANTUAN">Kirim BANTUAN</button>
-            <button class="btn btn-ghost" data-send="HAPUS">Kirim HAPUS</button>
-            <button class="btn btn-ghost" id="reset">Mulai sebagai nomor baru</button>
+            <button class="btn btn-ghost" data-send="Hi">Say hi to SEWA ("Hi")</button>
+            <button class="btn btn-ghost" data-fwd="Congratulations! Your number has won £5,000 in our prize draw. Click bit.ly/xxxx and reply with your OTP today or the prize expires.">Forward a prize + OTP example</button>
+            <button class="btn btn-ghost" data-fwd="Hi Mum, it's me. This is my new number. Can you transfer £200 today? I'll pay you back.">Forward a relative example</button>
+            <button class="btn btn-ghost" data-fwd="Part-time job offer: work from home and earn up to $300 daily pay, just like and subscribe to videos. Contact 081234567890.">Forward a job offer example</button>
+            <button class="btn btn-ghost" data-image>Send a screenshot</button>
+            <button class="btn btn-ghost" data-file="parcel_receipt.apk">Send the file parcel_receipt.apk</button>
+            <button class="btn btn-ghost" data-send="HELP">Send HELP</button>
+            <button class="btn btn-ghost" data-send="DELETE">Send DELETE</button>
+            <button class="btn btn-ghost" id="reset">Start as a new number</button>
         </div>
-        <p class="small muted" style="margin-top:16px">Batas laju: maksimal {{ config('sewa.rate_limit.max') }} pesan per {{ intdiv(config('sewa.rate_limit.seconds'), 60) }} menit per pengguna. Kirim banyak pesan berturut-turut untuk melihat pesan pembatasan.</p>
+        <p class="small muted" style="margin-top:16px">Rate limit: at most {{ config('sewa.rate_limit.max') }} messages per {{ intdiv(config('sewa.rate_limit.seconds'), 60) }} minutes per user. Send many messages in a row to see the rate-limit reply.</p>
     </div>
 </div>
 @endsection

@@ -32,11 +32,11 @@ class WhatsAppWebhookController extends Controller
         // Verifikasi tanda tangan X-Hub-Signature-256
         $secret = config('sewa.whatsapp.app_secret');
         if (! $secret) {
-            return response('Webhook belum dikonfigurasi', 503);
+            return response('Webhook is not configured', 503);
         }
         $expected = 'sha256='.hash_hmac('sha256', $request->getContent(), $secret);
         if (! hash_equals($expected, (string) $request->header('X-Hub-Signature-256'))) {
-            return response('Tanda tangan tidak valid', 401);
+            return response('Invalid signature', 401);
         }
 
         foreach ($request->input('entry', []) as $entry) {

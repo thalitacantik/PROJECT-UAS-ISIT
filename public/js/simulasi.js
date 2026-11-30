@@ -13,19 +13,19 @@
   function render() {
     const text = input.value.trim();
     if (!text) {
-      out.innerHTML = '<p>Tempel pesan dulu, atau pilih salah satu contoh.</p>';
+      out.innerHTML = '<p>Paste a message first, or pick one of the examples.</p>';
       input.focus();
       return;
     }
     const r = window.SewaRules.score(text, cfg);
     const reasons = r.reasons.length
-      ? '<p><strong>Yang perlu diwaspadai</strong></p><ul>' + r.reasons.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>'
-      : '<p class="muted">Tidak ditemukan pola penipuan yang umum pada pesan ini.</p>';
+      ? '<p><strong>What to watch out for</strong></p><ul>' + r.reasons.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+      : '<p class="muted">No common scam patterns were found in this message.</p>';
     out.innerHTML =
-      '<span class="badge ' + r.level + '">Tingkat risiko</span>' +
+      '<span class="badge ' + r.level + '">Risk level</span>' +
       '<div class="level">' + r.level + '</div>' + reasons +
-      '<p><strong>Saran</strong><br>' + esc(r.advice) + '</p>' +
-      '<p class="small muted"><em>Hasil berupa perkiraan otomatis dan dapat keliru. Keputusan akhir ada pada Anda.</em></p>';
+      '<p><strong>Advice</strong><br>' + esc(r.advice) + '</p>' +
+      '<p class="small muted"><em>This is an automated estimate and may be wrong. The final decision is yours.</em></p>';
   }
 
   document.getElementById('sim-check').addEventListener('click', render);

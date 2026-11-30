@@ -20,23 +20,37 @@ class RiskScorerTest extends TestCase
     {
         $r = $this->score('Selamat! Nomor Anda menang undian Rp50.000.000. Klik bit.ly/xxxx dan kirim kode OTP hari ini juga agar tidak hangus.');
 
-        $this->assertSame('TINGGI', $r['level']);
-        $this->assertSame(['otp', 'tautan', 'desakan', 'hadiah'], $r['indicators']);
+        $this->assertSame('HIGH', $r['level']);
+        $this->assertSame(['otp', 'link', 'urgency', 'prize'], $r['indicators']);
     }
 
     public function test_contoh_kerabat_nomor_baru_sedang(): void
     {
         $r = $this->score('Halo, ini Andi nomor baru. Bisa transfer Rp2 juta dulu? Nanti aku ganti.');
 
-        $this->assertSame('SEDANG', $r['level']);
-        $this->assertContains('kerabat', $r['indicators']);
+        $this->assertSame('MEDIUM', $r['level']);
+        $this->assertContains('relative', $r['indicators']);
+    }
+
+    public function test_contoh_bahasa_inggris(): void
+    {
+        $prize = $this->score('Congratulations! Your number has won £5,000 in our prize draw. Click bit.ly/xxxx and reply with your OTP today or the prize expires.');
+        $this->assertSame('HIGH', $prize['level']);
+        $this->assertSame(['otp', 'link', 'urgency', 'prize'], $prize['indicators']);
+
+        $relative = $this->score("Hi Mum, it's me. This is my new number. Can you transfer £200 today? I'll pay you back.");
+        $this->assertContains('relative', $relative['indicators']);
+        $this->assertNotSame('LOW', $relative['level']);
+
+        $normal = $this->score("Are we still meeting at the library at 4 this afternoon? Don't forget your laptop.");
+        $this->assertSame('LOW', $normal['level']);
     }
 
     public function test_pesan_biasa_rendah(): void
     {
         $r = $this->score('Nanti sore jadi kumpul kelompok di perpustakaan jam 4 ya.');
 
-        $this->assertSame('RENDAH', $r['level']);
+        $this->assertSame('LOW', $r['level']);
         $this->assertSame([], $r['indicators']);
     }
 
@@ -45,7 +59,7 @@ class RiskScorerTest extends TestCase
         $r = $this->score('Tolong kirim kode OTP yang masuk ke HP kamu.');
 
         $this->assertGreaterThanOrEqual(0.50, $r['score']);
-        $this->assertNotSame('RENDAH', $r['level']);
+        $this->assertNotSame('LOW', $r['level']);
     }
 
     public function test_model_aktif_secara_bawaan(): void
@@ -54,7 +68,7 @@ class RiskScorerTest extends TestCase
 
         $this->assertNotNull($r['model_p']);
         $this->assertSame('v0.2', $r['model_version']);
-        $this->assertSame('TINGGI', $r['level']);
+        $this->assertSame('HIGH', $r['level']);
     }
 
     public function test_rumus_murni_bila_rule_floor_dimatikan(): void
@@ -78,10 +92,10 @@ class RiskScorerTest extends TestCase
     public function test_ambang_bisa_diubah_lewat_pengaturan(): void
     {
         Setting::put('use_model', false); // uji ambang dengan skor aturan saja
-        Setting::put('threshold_sedang', 0.10);
-        Setting::put('threshold_tinggi', 0.30);
+        Setting::put('threshold_medium', 0.10);
+        Setting::put('threshold_high', 0.30);
 
         $r = $this->score('Klik www.promo-hemat.com untuk info');
-        $this->assertSame('SEDANG', $r['level']);
+        $this->assertSame('MEDIUM', $r['level']);
     }
 }

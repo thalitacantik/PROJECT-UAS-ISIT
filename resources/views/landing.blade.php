@@ -1,132 +1,132 @@
 @extends('layouts.app')
-@section('title', 'Beranda')
+@section('title', 'Home')
 
 @section('body')
 <nav class="nav">
     <div class="container">
         <a href="{{ route('landing') }}" class="logo">SEWA</a>
         <div class="nav-links">
-            <a href="#cara-kerja">Cara kerja</a>
-            <a href="#coba">Coba sekarang</a>
-            <a href="#tingkat">Tingkat risiko</a>
-            <a href="{{ route('privasi') }}">Privasi</a>
-            <a href="#tanya-jawab">Tanya jawab</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#try">Try it now</a>
+            <a href="#levels">Risk levels</a>
+            <a href="{{ route('privacy') }}">Privacy</a>
+            <a href="#faq">FAQ</a>
         </div>
-        <a href="{{ $waUrl }}" class="btn btn-primary">Buka di WhatsApp</a>
+        <a href="{{ $waUrl }}" class="btn btn-primary">Open in WhatsApp</a>
     </div>
 </nav>
 
 <main>
 <div class="container hero">
     <div>
-        <h1>Ragu sama pesan ini? Teruskan ke SEWA.</h1>
-        <p class="lead">Dapatkan pendapat kedua dalam hitungan detik: tingkat risiko, alasannya, dan langkah aman berikutnya. Semua di WhatsApp, tanpa aplikasi baru.</p>
+        <h1>Not sure about this message? Forward it to SEWA.</h1>
+        <p class="lead">Get a second opinion in seconds: the risk level, the reasons behind it, and the safe next step. All inside WhatsApp, no new app needed.</p>
         <div class="btn-row">
-            <a href="{{ $waUrl }}" class="btn btn-primary">Teruskan pesan sekarang</a>
-            <a href="#coba" class="btn btn-ghost">Coba simulasi dulu</a>
+            <a href="{{ $waUrl }}" class="btn btn-primary">Forward a message now</a>
+            <a href="#try" class="btn btn-ghost">Try the simulation first</a>
         </div>
-        <p class="muted">Hasil berupa perkiraan otomatis dan dapat keliru. Keputusan akhir tetap di tangan Anda.</p>
+        <p class="muted">Results are automated estimates and may be wrong. The final decision is always yours.</p>
     </div>
-    <div class="phone" aria-label="Contoh percakapan dengan SEWA">
-        <div class="phone-head"><div class="avatar">S</div><div><strong>SEWA</strong><span>akun bisnis</span></div></div>
+    <div class="phone" aria-label="Example conversation with SEWA">
+        <div class="phone-head"><div class="avatar">S</div><div><strong>SEWA</strong><span>business account</span></div></div>
         <div class="chat-body">
-            <div class="bubble out"><span class="fwd">↪ Diteruskan</span>Halo, ini Andi nomor baru. Bisa transfer Rp2 juta dulu? Nanti aku ganti.<span class="time">09.40 ✓✓</span></div>
-            <div class="bubble in"><strong>Tingkat risiko: SEDANG</strong>
-Mengaku kerabat dengan nomor baru dan meminta transfer.
+            <div class="bubble out"><span class="fwd">↪ Forwarded</span>Hi Mum, it's me. This is my new number. Can you transfer £200 today? I'll pay you back.<span class="time">09:40 ✓✓</span></div>
+            <div class="bubble in"><strong>Risk level: MEDIUM</strong>
+Claims to be a relative with a new number and asks for money.
 
-Jangan membalas atau transfer. Hubungi kerabat lewat nomor lama.<span class="time">09.41</span></div>
+Do not reply or transfer anything. Call your relative on their old number.<span class="time">09:41</span></div>
         </div>
     </div>
 </div>
 
-<section class="section deep" id="cara-kerja">
+<section class="section deep" id="how-it-works">
     <div class="container">
-        <h2>Cara kerja</h2>
-        <p class="section-sub">Tiga langkah, tidak perlu daftar.</p>
+        <h2>How it works</h2>
+        <p class="section-sub">Three steps, no sign-up.</p>
         <div class="grid grid-3">
-            <div class="card"><div class="step-num">1</div><h3>Teruskan pesan</h3><p>Tekan lama pesan yang mencurigakan, pilih Teruskan, lalu kirim ke nomor SEWA.</p></div>
-            <div class="card"><div class="step-num">2</div><h3>SEWA menilai</h3><p>Model dan aturan memeriksa pola seperti permintaan OTP, tautan, desakan, dan hadiah.</p></div>
-            <div class="card"><div class="step-num">3</div><h3>Terima balasan</h3><p>Anda mendapat tingkat risiko, alasan, dan saran tindakan dengan bahasa sehari-hari.</p></div>
+            <div class="card"><div class="step-num">1</div><h3>Forward the message</h3><p>Long-press the suspicious message, tap Forward, and send it to the SEWA number.</p></div>
+            <div class="card"><div class="step-num">2</div><h3>SEWA assesses it</h3><p>A model and a set of rules look for patterns such as OTP requests, links, urgency, and prizes.</p></div>
+            <div class="card"><div class="step-num">3</div><h3>Get a reply</h3><p>You receive the risk level, the reasons, and advice in plain language.</p></div>
         </div>
     </div>
 </section>
 
-<section class="section alt" id="coba">
+<section class="section alt" id="try">
     <div class="container">
-        <h2>Coba sekarang</h2>
-        <p class="section-sub">Tempel contoh pesan. Simulasi ini berjalan di peramban Anda dan tidak mengirim apa pun ke server.</p>
+        <h2>Try it now</h2>
+        <p class="section-sub">Paste an example message. This simulation runs in your browser and sends nothing to the server.</p>
         <div class="grid grid-2">
             <div>
-                <label for="sim-input" class="small muted">Isi pesan</label>
-                <textarea id="sim-input" placeholder="Tempel pesan yang mencurigakan di sini" maxlength="4000"></textarea>
+                <label for="sim-input" class="small muted">Message text</label>
+                <textarea id="sim-input" placeholder="Paste the suspicious message here" maxlength="4000"></textarea>
                 <div class="btn-row">
-                    <button class="btn btn-primary" id="sim-check" type="button">Periksa pesan</button>
-                    <button class="btn btn-ghost" type="button" data-example="Selamat! Nomor Anda menang undian Rp50.000.000. Klik bit.ly/xxxx dan kirim kode OTP hari ini juga agar tidak hangus.">Contoh hadiah</button>
-                    <button class="btn btn-ghost" type="button" data-example="Halo, ini Andi nomor baru. Bisa transfer Rp2 juta dulu? Nanti aku ganti.">Contoh kerabat</button>
-                    <button class="btn btn-ghost" type="button" data-example="Nanti sore jadi kumpul kelompok di perpustakaan jam 4 ya, jangan lupa bawa laptop.">Contoh biasa</button>
+                    <button class="btn btn-primary" id="sim-check" type="button">Check message</button>
+                    <button class="btn btn-ghost" type="button" data-example="Congratulations! Your number has won £5,000 in our prize draw. Click bit.ly/xxxx and reply with your OTP today or the prize expires.">Prize example</button>
+                    <button class="btn btn-ghost" type="button" data-example="Hi Mum, it's me. This is my new number. Can you transfer £200 today? I'll pay you back.">Relative example</button>
+                    <button class="btn btn-ghost" type="button" data-example="Are we still meeting at the library at 4 this afternoon? Don't forget your laptop.">Normal example</button>
                 </div>
-                <p class="small muted">Simulasi di peramban hanya memakai aturan indikator pada laporan. Penilaian lewat chat SEWA memakai model machine learning dan aturan sekaligus.</p>
+                <p class="small muted">The browser simulation uses only the indicator rules from the report. Assessments through the SEWA chat use the machine learning model and the rules together.</p>
             </div>
             <div class="card result" id="sim-result" aria-live="polite">
-                <p>Hasil penilaian akan muncul di sini. Tempel pesan atau pilih salah satu contoh.</p>
+                <p>The assessment will appear here. Paste a message or pick one of the examples.</p>
             </div>
         </div>
     </div>
 </section>
 
-<section class="section deep" id="tingkat">
+<section class="section deep" id="levels">
     <div class="container">
-        <h2>Tiga tingkat risiko</h2>
-        <p class="section-sub">SEWA tidak memberi label “penipuan” atau “aman”, karena bisa keliru dan tidak berhak menuduh siapa pun.</p>
+        <h2>Three risk levels</h2>
+        <p class="section-sub">SEWA never labels a message "scam" or "safe", because it can be wrong and has no right to accuse anyone.</p>
         @php
-            $fmt = fn ($v) => number_format($v, 2, ',', '');
+            $fmt = fn ($v) => number_format($v, 2);
         @endphp
         <div class="grid grid-3">
-            <div class="card"><span class="badge low">RENDAH · skor &lt; {{ $fmt($thresholds['sedang']) }}</span><h3 style="margin-top:12px">Tetap waspada</h3><p>Periksa pengirim sebelum membuka tautan atau mengirim uang.</p></div>
-            <div class="card"><span class="badge mid">SEDANG · {{ $fmt($thresholds['sedang']) }} sampai &lt; {{ $fmt($thresholds['tinggi']) }}</span><h3 style="margin-top:12px">Jangan balas dulu</h3><p>Jangan membalas atau membuka tautan. Hubungi pihak terkait lewat kanal resmi.</p></div>
-            <div class="card"><span class="badge high">TINGGI · skor ≥ {{ $fmt($thresholds['tinggi']) }}</span><h3 style="margin-top:12px">Hentikan sekarang</h3><p>Jangan klik tautan atau kirim kode dan uang. Blokir dan laporkan nomor pengirim.</p></div>
+            <div class="card"><span class="badge low">LOW · score &lt; {{ $fmt($thresholds['medium']) }}</span><h3 style="margin-top:12px">Stay alert</h3><p>Check the sender before opening links or sending money.</p></div>
+            <div class="card"><span class="badge mid">MEDIUM · {{ $fmt($thresholds['medium']) }} to &lt; {{ $fmt($thresholds['high']) }}</span><h3 style="margin-top:12px">Don't reply yet</h3><p>Don't reply or open links. Contact the organisation through its official channels.</p></div>
+            <div class="card"><span class="badge high">HIGH · score ≥ {{ $fmt($thresholds['high']) }}</span><h3 style="margin-top:12px">Stop now</h3><p>Don't click links or send codes or money. Block and report the sender.</p></div>
         </div>
     </div>
 </section>
 
-<section class="section alt" id="privasi">
+<section class="section alt" id="privacy">
     <div class="container">
-        <h2>Pesan Anda tidak kami simpan</h2>
-        <p class="section-sub">Karena pesan yang diteruskan bisa memuat data orang lain, privasi kami rancang dari awal.</p>
+        <h2>We don't store your messages</h2>
+        <p class="section-sub">Forwarded messages can contain other people's data, so privacy is built in from the start.</p>
         <div class="grid grid-3">
-            <div class="card"><h3>Hanya di memori</h3><p>Isi pesan dibuang setelah balasan terkirim.</p></div>
-            <div class="card"><h3>Data pribadi disamarkan</h3><p>Nomor, email, dan rekening diganti token sebelum dianalisis.</p></div>
-            <div class="card"><h3>Hapus kapan saja</h3><p>Kirim HAPUS di chat untuk menghapus data Anda.</p></div>
+            <div class="card"><h3>Memory only</h3><p>Message content is discarded once the reply is sent.</p></div>
+            <div class="card"><h3>Personal data masked</h3><p>Phone numbers, emails, and account numbers are replaced with tokens before analysis.</p></div>
+            <div class="card"><h3>Delete any time</h3><p>Send DELETE in the chat to erase your data.</p></div>
         </div>
-        <p style="margin-top:20px"><a href="{{ route('privasi') }}">Baca kebijakan privasi lengkap →</a></p>
+        <p style="margin-top:20px"><a href="{{ route('privacy') }}">Read the full privacy policy →</a></p>
     </div>
 </section>
 
-<section class="section deep" id="tanya-jawab">
+<section class="section deep" id="faq">
     <div class="container" style="max-width:820px">
-        <h2>Tanya jawab</h2>
+        <h2>FAQ</h2>
         <details>
-            <summary>Apakah SEWA pasti benar?</summary>
-            <p>Tidak. SEWA memberi perkiraan otomatis berdasarkan pola yang umum dipakai penipu. Hasilnya bisa keliru, jadi keputusan akhir tetap di tangan Anda. Jika ragu, hubungi pihak terkait lewat kanal resmi.</p>
+            <summary>Is SEWA always right?</summary>
+            <p>No. SEWA gives an automated estimate based on patterns scammers commonly use. It can be wrong, so the final decision is always yours. If in doubt, contact the organisation through its official channels.</p>
         </details>
         <details>
-            <summary>Kenapa saya diminta setuju dulu?</summary>
-            <p>Pesan yang Anda teruskan bisa berisi data pribadi orang lain. Sesuai UU Pelindungan Data Pribadi, kami menjelaskan dulu bagaimana pesan diproses dan baru menganalisis setelah Anda setuju. Anda boleh menolak.</p>
+            <summary>Why do I have to agree first?</summary>
+            <p>The messages you forward may contain other people's personal data. In line with Indonesia's Personal Data Protection Law, we first explain how messages are processed and only analyse them after you agree. You are free to say no.</p>
         </details>
         <details>
-            <summary>Bisakah saya kirim tangkapan layar atau berkas?</summary>
-            <p>Saat ini SEWA hanya membaca teks. Salin isi pesan dari tangkapan layar lalu kirim. Berkas .apk tidak dibuka, tetapi langsung diberi peringatan karena sering dipakai untuk mencuri data.</p>
+            <summary>Can I send a screenshot or a file?</summary>
+            <p>For now SEWA only reads text. Copy the message text from the screenshot and send it. .apk files are never opened, but you get an immediate warning because they are often used to steal data.</p>
         </details>
         <details>
-            <summary>Bagaimana cara menghapus data saya?</summary>
-            <p>Kirim kata HAPUS di chat SEWA. ID tersamar Anda dihapus dan status persetujuan kembali ke awal.</p>
+            <summary>How do I delete my data?</summary>
+            <p>Send the word DELETE in the SEWA chat. Your masked ID is erased and your consent is reset.</p>
         </details>
     </div>
 </section>
 </main>
 
 <footer class="footer">
-    <div class="container">SEWA · Proyek UTS Inovasi Sistem Informasi dan Teknologi · Kelompok 11 · Universitas Airlangga · <a href="{{ route('privasi') }}">Privasi</a></div>
+    <div class="container">SEWA · Midterm project, Information Systems and Technology Innovation · Group 11 · Universitas Airlangga · <a href="{{ route('privacy') }}">Privacy</a></div>
 </footer>
 @endsection
 
