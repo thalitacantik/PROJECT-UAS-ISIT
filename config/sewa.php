@@ -23,9 +23,15 @@ return [
     // Jika aturan kritis terpenuhi, skor dinaikkan minimal ke nilai ini
     'critical_floor' => 0.50,
 
-    // Model ML: false = hanya aturan indikator (bawaan karena model dilatih
-    // pada data bahasa Inggris). Bisa dinyalakan dari dashboard.
-    'use_model' => env('SEWA_USE_MODEL', false),
+    // Model ML (Regresi Logistik dari dataset/spam_sms.csv) aktif secara bawaan.
+    // Bisa dimatikan dari dashboard atau dengan SEWA_USE_MODEL=false.
+    'use_model' => env('SEWA_USE_MODEL', true),
+
+    // true  = skor akhir tidak pernah di bawah skor aturan A: S = maks(0,8P + 0,2A, A).
+    //         Menjaga pola Tabel 2 (mis. undian + OTP) tetap terdeteksi walau
+    //         model tidak mengenali kosakatanya.
+    // false = rumus laporan murni: S = 0,8P + 0,2A.
+    'rule_floor' => env('SEWA_RULE_FLOOR', true),
 
     // Jika diisi (mis. http://127.0.0.1:8001/score), Laravel memanggil layanan
     // FastAPI di folder ml/. Jika kosong, dipakai berkas JSON hasil ml/train.py.

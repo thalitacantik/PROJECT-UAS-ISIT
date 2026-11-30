@@ -48,8 +48,36 @@ class RiskScorerTest extends TestCase
         $this->assertNotSame('RENDAH', $r['level']);
     }
 
+    public function test_model_aktif_secara_bawaan(): void
+    {
+        $r = $this->score('WINNER!! You have won a free prize. Call now to claim');
+
+        $this->assertNotNull($r['model_p']);
+        $this->assertSame('v0.2', $r['model_version']);
+        $this->assertSame('TINGGI', $r['level']);
+    }
+
+    public function test_rumus_murni_bila_rule_floor_dimatikan(): void
+    {
+        config(['sewa.rule_floor' => false]);
+        $r = $this->score('Halo, ini Andi nomor baru. Bisa transfer Rp2 juta dulu? Nanti aku ganti.');
+
+        $expected = round(0.8 * $r['model_p'] + 0.2 * $r['rule_score'], 4);
+        $this->assertEqualsWithDelta($expected, $r['score'], 0.0002);
+    }
+
+    public function test_model_bisa_dimatikan_lewat_pengaturan(): void
+    {
+        Setting::put('use_model', false);
+        $r = $this->score('WINNER!! You have won a free prize. Call now to claim');
+
+        $this->assertNull($r['model_p']);
+        $this->assertSame('v0.1', $r['model_version']);
+    }
+
     public function test_ambang_bisa_diubah_lewat_pengaturan(): void
     {
+        Setting::put('use_model', false); // uji ambang dengan skor aturan saja
         Setting::put('threshold_sedang', 0.10);
         Setting::put('threshold_tinggi', 0.30);
 
