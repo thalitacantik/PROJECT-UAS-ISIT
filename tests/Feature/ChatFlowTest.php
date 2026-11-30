@@ -74,7 +74,7 @@ class ChatFlowTest extends TestCase
         $this->actingAs($user)->get('/admin')->assertOk()->assertSee('Ringkasan hari ini');
         $this->actingAs($user)->post('/admin/konfigurasi', ['threshold_sedang' => 0.4, 'threshold_tinggi' => 0.3, 'model_weight' => 0.8])
             ->assertSessionHasErrors('threshold_tinggi');
-        $this->actingAs($user)->post('/admin/konfigurasi', ['threshold_sedang' => 0.4, 'threshold_tinggi' => 0.75, 'model_weight' => 0.8])
+        $this->actingAs($user)->post('/admin/konfigurasi', ['threshold_sedang' => 0.4, 'threshold_tinggi' => 0.75, 'model_weight' => 0.8, 'use_model' => '1'])
             ->assertRedirect();
         $this->assertSame(2, \App\Models\ConfigChange::count());
     }

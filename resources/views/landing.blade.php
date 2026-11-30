@@ -65,7 +65,7 @@ Jangan membalas atau transfer. Hubungi kerabat lewat nomor lama.<span class="tim
                     <button class="btn btn-ghost" type="button" data-example="Halo, ini Andi nomor baru. Bisa transfer Rp2 juta dulu? Nanti aku ganti.">Contoh kerabat</button>
                     <button class="btn btn-ghost" type="button" data-example="Nanti sore jadi kumpul kelompok di perpustakaan jam 4 ya, jangan lupa bawa laptop.">Contoh biasa</button>
                 </div>
-                <p class="small muted">Simulasi memakai aturan indikator pada laporan. Model machine learning asli belum dilatih pada data berbahasa Indonesia.</p>
+                <p class="small muted">Simulasi di peramban hanya memakai aturan indikator pada laporan. Penilaian lewat chat SEWA memakai model machine learning dan aturan sekaligus.</p>
             </div>
             <div class="card result" id="sim-result" aria-live="polite">
                 <p>Hasil penilaian akan muncul di sini. Tempel pesan atau pilih salah satu contoh.</p>

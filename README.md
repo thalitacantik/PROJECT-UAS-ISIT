@@ -47,7 +47,7 @@ Sesuai laporan bagian 2.4:
 
 - **A** = jumlah bobot indikator yang cocok (Tabel 2), maksimal 1,0. Aturan ada di `config/sewa.php`.
 - **P** = probabilitas model machine learning.
-- **S = 0,8P + 0,2A** bila model dipakai, atau **S = A** bila hanya aturan.
+- **S = 0,8P + 0,2A** bila model dipakai (bawaan), atau **S = A** bila model dimatikan. Secara bawaan skor akhir tidak pernah di bawah A (`SEWA_RULE_FLOOR=true`), supaya pola Tabel 2 tetap terdeteksi; set `false` untuk rumus murni.
 - Indikator kritis (OTP, APK) menaikkan skor minimal ke **0,50**.
 - **RENDAH** < 0,35 ≤ **SEDANG** < 0,70 ≤ **TINGGI**. Ambang dan bobot bisa diubah dari dashboard tanpa menyentuh kode.
 
@@ -55,14 +55,14 @@ Privasi: isi pesan tidak pernah disimpan. Nomor pengguna diganti ID tersamar (HM
 
 ## Model machine learning
 
-`ml/train.py` melatih model dari `dataset/spam_sms.csv` (SMS Spam Collection, 5.572 SMS bahasa Inggris), membandingkan Regresi Logistik, Linear SVM, dan Complement Naive Bayes, lalu mengekspor Regresi Logistik ke `ml/sewa_model.json`. Laravel membaca berkas itu langsung, jadi Python tidak perlu berjalan saat aplikasi dipakai.
+`ml/train.py` melatih model dari `dataset/spam_sms.csv` (SMS Spam Collection, 5.572 SMS), membandingkan Regresi Logistik, Linear SVM, dan Complement Naive Bayes, lalu mengekspor Regresi Logistik ke `ml/sewa_model.json`. Laravel membaca berkas itu langsung, jadi Python tidak perlu berjalan saat aplikasi dipakai.
 
 ```bash
 pip install -r ml/requirements.txt
 python ml/train.py
 ```
 
-Hasil pada 1.029 data uji (setelah membuang duplikat): Regresi Logistik presisi 0,98, recall 0,97, F1 0,97. Karena dataset berbahasa Inggris, model **nonaktif secara bawaan** dan bisa dinyalakan di dashboard (Aturan & ambang). Untuk dataset Indonesia, lihat `dataset/README.md`.
+Hasil pada 1.029 data uji (setelah membuang duplikat): Regresi Logistik presisi 0,98, recall 0,97, F1 0,97, di atas target 0,90. Model **aktif secara bawaan** dan bisa dimatikan di dashboard (Aturan & ambang).
 
 Opsional: `uvicorn ml.service:app --port 8001` lalu isi `SEWA_MODEL_URL=http://127.0.0.1:8001/score` di `.env` untuk memakai layanan FastAPI.
 

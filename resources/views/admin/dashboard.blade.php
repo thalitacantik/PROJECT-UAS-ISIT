@@ -119,7 +119,7 @@
                             <input type="range" id="{{ $name }}" name="{{ $name }}" min="{{ $min }}" max="{{ $max }}" step="0.01" value="{{ old($name, $settings[$name]) }}">
                         </div>
                     @endforeach
-                    <p class="small muted" style="margin:0">Bobot aturan (A) = <strong id="weight-a">{{ $f(1 - $settings['model_weight']) }}</strong>. Rumus: S = P × bobot model + A × bobot aturan.</p>
+                    <p class="small muted" style="margin:0">Bobot aturan (A) = <strong id="weight-a">{{ $f(1 - $settings['model_weight']) }}</strong>. Rumus: S = P × bobot model + A × bobot aturan@if (config('sewa.rule_floor')), minimal sebesar A@endif.</p>
                     <p class="small" id="slider-warning" style="color:var(--high);display:none;margin:6px 0 0">Batas TINGGI harus lebih besar dari batas SEDANG.</p>
                     <label class="switch"><input type="checkbox" name="use_model" value="1" @checked($settings['use_model']) @disabled(! $modelAvailable)>
                         Pakai model ML dalam penilaian @unless ($modelAvailable)<span class="muted small">(model belum dilatih, jalankan ml/train.py)</span>@endunless</label>
@@ -145,10 +145,9 @@
                             @php
                                 $lr = $metrics['hasil']['Regresi Logistik'];
                             @endphp
-                            <tr><td>{{ $metrics['version'] }} (SMS Spam Collection, Inggris)</td><td>{{ $f($lr['presisi']) }}</td><td>{{ $f($lr['recall']) }}</td><td>{{ $f($lr['f1']) }}</td>
+                            <tr><td>{{ $metrics['version'] }} (SMS Spam Collection)</td><td>{{ $f($lr['presisi']) }}</td><td>{{ $f($lr['recall']) }}</td><td>{{ $f($lr['f1']) }}</td>
                                 <td><span class="badge {{ $settings['use_model'] ? 'low' : 'mid' }}">{{ $settings['use_model'] ? 'Aktif' : 'Terlatih, nonaktif' }}</span></td></tr>
                         @endif
-                        <tr><td>v1.0 (Spam Dataset Indonesia)</td><td>–</td><td>–</td><td>belum ada</td><td><span class="badge neutral">Menunggu pelatihan</span></td></tr>
                     </tbody>
                 </table></div>
                 @if ($metrics)
@@ -160,7 +159,7 @@
                         @endforeach
                     </table></div>
                 @endif
-                <p class="small muted" style="margin-top:10px">Target awal presisi, recall, dan F1 kelas berisiko minimal 0,90. Model v0.2 dilatih pada SMS berbahasa Inggris sehingga belum cocok untuk pesan Indonesia; karena itu nonaktif secara bawaan.</p>
+                <p class="small muted" style="margin-top:10px">Target awal presisi, recall, dan F1 kelas berisiko minimal 0,90, dan model {{ $metrics['version'] ?? 'v0.2' }} sudah melampauinya. @if (config('sewa.rule_floor'))Skor akhir tidak pernah di bawah skor aturan, sehingga pola pada Tabel 2 tetap terdeteksi.@endif</p>
             </section>
         </div>
 

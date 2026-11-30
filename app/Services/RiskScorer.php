@@ -10,6 +10,7 @@ use App\Models\Setting;
  *   A = jumlah bobot indikator yang terpenuhi (maksimal 1,0)
  *   P = probabilitas model (jika model dipakai)
  *   S = wP * P + (1 - wP) * A      bila model dipakai
+ *       (dengan rule_floor aktif: S = maks(rumus di atas, A))
  *   S = A                          bila hanya aturan
  *   Jika indikator kritis (OTP/APK) terpenuhi, S minimal 0,50.
  *
@@ -43,10 +44,15 @@ class RiskScorer
         $version = 'v0.1';
         if ($settings['use_model'] && ($pred = $this->model->predict($masked))) {
             $p = $pred['p'];
-            $topTerms = $pred['top_terms'];
+            // Kata pendorong yang ditampilkan ke pengguna: buang angka dan token samaran
+            $topTerms = array_values(array_filter($pred['top_terms'],
+                fn ($t) => ! preg_match('/^[\d\s]+$|token/', $t)));
             $version = $this->model->version();
             $w = $settings['model_weight'];
             $s = $w * $p + (1 - $w) * $a;
+            if (config('sewa.rule_floor')) {
+                $s = max($s, $a);
+            }
         } else {
             $s = $a;
         }
